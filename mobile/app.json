@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Flow Browser AI",
+    "slug": "flow-browser-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.flowbrowser.ai"
+    },
+    "android": {
+      "package": "com.flowbrowser.ai"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

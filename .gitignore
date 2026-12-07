@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.expo/
+server/data/
+mobile/android/
+mobile/ios/
+*.log
+.env
