@@ -450,25 +450,47 @@ ${elementsText || '(none)'}`;
               ))}
             </View>
 
-            <ScrollView style={{ maxHeight: 240 }}>
-              {tabs.map((t) => (
-                <TouchableOpacity
-                  key={t.id}
-                  style={[styles.tabRow, t.id === activeTab.id && styles.tabRowActive]}
-                  onPress={() => {
-                    setActiveTabId(t.id);
-                    setUrlInput(t.url);
-                    setTabsOpen(false);
-                  }}
-                >
-                  <Text style={styles.tabRowTitle} numberOfLines={1}>
-                    {t.title || t.url}
-                  </Text>
-                  <Text style={styles.tabRowUrl} numberOfLines={1}>
-                    {t.url}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+            <ScrollView style={{ maxHeight: 300 }}>
+              <View style={styles.tabGrid}>
+                {tabs.map((t) => {
+                  const isActive = t.id === activeTab.id;
+                  return (
+                    <TouchableOpacity
+                      key={t.id}
+                      style={[styles.tabCard, isActive && styles.tabCardActive]}
+                      onPress={() => {
+                        setActiveTabId(t.id);
+                        setUrlInput(t.url);
+                        setTabsOpen(false);
+                      }}
+                    >
+                      <View style={styles.tabCardTop}>
+                        <Text style={styles.tabRowTitle} numberOfLines={1}>
+                          {t.title || 'Tab'}
+                        </Text>
+                        {tabs.length > 1 && (
+                          <TouchableOpacity
+                            style={styles.tabCloseBtn}
+                            onPress={() => {
+                              const remaining = tabs.filter((x) => x.id !== t.id);
+                              setTabs(remaining);
+                              if (isActive && remaining[0]) {
+                                setActiveTabId(remaining[0].id);
+                                setUrlInput(remaining[0].url);
+                              }
+                            }}
+                          >
+                            <Text style={styles.tabCloseText}>×</Text>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+                      <Text style={styles.tabRowUrl} numberOfLines={2}>
+                        {t.url}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
             </ScrollView>
           </View>
         </View>
@@ -596,15 +618,40 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   quickChipText: { color: '#E5E7EB', fontSize: 12, fontWeight: '600' },
-  tabRow: {
+  tabGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  tabCard: {
+    width: '48%',
     backgroundColor: '#0E1118',
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
-    marginBottom: 8,
     borderWidth: 1,
     borderColor: '#262B3D',
+    minHeight: 88,
+    justifyContent: 'space-between',
   },
-  tabRowActive: { borderColor: '#6366F1' },
-  tabRowTitle: { color: '#F9FAFB', fontSize: 14, fontWeight: '600' },
-  tabRowUrl: { color: '#9CA3AF', fontSize: 11, marginTop: 2 },
+  tabCardActive: {
+    borderColor: '#6366F1',
+    backgroundColor: 'rgba(91, 80, 246, 0.12)',
+  },
+  tabCardTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 6,
+  },
+  tabCloseBtn: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#1E2230',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabCloseText: { color: '#9CA3AF', fontSize: 15, fontWeight: '700', marginTop: -2 },
+  tabRowTitle: { color: '#F9FAFB', fontSize: 13, fontWeight: '700', flex: 1 },
+  tabRowUrl: { color: '#9CA3AF', fontSize: 11, marginTop: 6 },
 });
